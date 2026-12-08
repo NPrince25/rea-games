@@ -114,14 +114,16 @@ async function main() {
   }
   if (cmd === "verify") {
     const positional = [];
-    let portName = null;
+    const portNames = [];
     let portMissing = false;
     for (let i = 0; i < rest.length; i++) {
       const a = rest[i];
       if (a === "--port" || a.startsWith("--port=")) {
-        const v = a === "--port" ? rest[++i] : a.slice("--port=".length);
-        if (v && !v.startsWith("-")) portName = v;
-        else portMissing = true;
+        const v = a === "--port" ? rest[i + 1] : a.slice("--port=".length);
+        if (v && !v.startsWith("-")) {
+          portNames.push(v);
+          if (a === "--port") i++;
+        } else portMissing = true;
       } else positional.push(a);
     }
     if (positional.length > 1) {
@@ -136,6 +138,12 @@ async function main() {
       process.exitCode = 2;
       return;
     }
+    if (portNames.length > 1) {
+      console.error(`rea-games: verify takes one --port, got: ${portNames.join(" ")}`);
+      process.exitCode = 2;
+      return;
+    }
+    const portName = portNames[0] ?? null;
     const names = game === "all" ? listGames(root) : [game];
     if (names.length === 0) {
       console.error("no games found in games/");
