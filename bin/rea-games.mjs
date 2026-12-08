@@ -119,11 +119,9 @@ async function main() {
     for (let i = 0; i < rest.length; i++) {
       const a = rest[i];
       if (a === "--port" || a.startsWith("--port=")) {
-        const v = a === "--port" ? rest[i + 1] : a.slice("--port=".length);
-        if (v && !v.startsWith("-")) {
-          portNames.push(v);
-          if (a === "--port") i++;
-        } else portMissing = true;
+        const v = a === "--port" ? rest[++i] : a.slice("--port=".length);
+        if (v && !v.startsWith("-")) portNames.push(v);
+        else portMissing = true;
       } else positional.push(a);
     }
     if (positional.length > 1) {
