@@ -35,3 +35,16 @@ test("cruel-mines coverage reports the smallest and largest recorded boards", ()
   assert.deepEqual(largest, { w: 30, h: 30 });
   for (const size of ["2x1", "7x1", "1x6"]) assert.ok(boardSizes.has(size), `missing edge board ${size}`);
 });
+
+test("cruel-mines coverage picks boards by area and leaves the range empty with no new board", () => {
+  const st = (state) => ({ state, asked: [], hint: null, hints: [".", "."], w: 2 });
+  const trace = [st("PLAYING"), st("PLAYING"), st("PLAYING"), st("PLAYING")];
+  const coverage = analyze(trace, [
+    { action: { type: "new", w: 1, h: 6, mines: 3 } },
+    { action: { type: "new", w: 4, h: 2, mines: 2 } },
+    { action: { type: "new", w: 3, h: 3, mines: 4 } },
+  ]);
+  assert.deepEqual([coverage.boards, coverage.smallestBoard, coverage.largestBoard], [3, { w: 1, h: 6 }, { w: 3, h: 3 }]);
+  const none = analyze([st("PLAYING"), st("WIN")], [{ action: { type: "reveal", x: 0, y: 0 } }]);
+  assert.deepEqual([none.boards, none.smallestBoard, none.largestBoard], [0, null, null]);
+});

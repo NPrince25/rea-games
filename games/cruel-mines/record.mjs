@@ -195,7 +195,7 @@ export async function record({ only, log = () => {}, dir = here } = {}) {
       write(`${c.name}.json`, JSON.stringify({ game: "cruel-mines", name: c.name, seed: c.seed, clock0: T0, tape, shapes, inputs: inp, trace }));
       frames += trace.length; inputs += inp.length;
       const a = analyze(trace, inp);
-      log(`${c.name.padEnd(18)} steps ${String(inp.length).padStart(4)} randoms ${String(tape.length).padStart(5)} layouts ${String(shapes.length).padStart(4)} boards ${a.boards} sizes ${a.smallestBoard.w}x${a.smallestBoard.h}–${a.largestBoard.w}x${a.largestBoard.h} won ${a.wins} lost ${a.losses} undos ${a.undos} chords ${a.chords} hints ${a.hints} forced guesses ${a.forcedGuesses} outside safe ${a.outsideSafe} asks ${JSON.stringify(a.asks)}`);
+      log(`${c.name.padEnd(18)} steps ${String(inp.length).padStart(4)} randoms ${String(tape.length).padStart(5)} layouts ${String(shapes.length).padStart(4)} boards ${a.boards} sizes ${a.smallestBoard ? `${a.smallestBoard.w}x${a.smallestBoard.h}-${a.largestBoard.w}x${a.largestBoard.h}` : "-"} won ${a.wins} lost ${a.losses} undos ${a.undos} chords ${a.chords} hints ${a.hints} forced guesses ${a.forcedGuesses} outside safe ${a.outsideSafe} asks ${JSON.stringify(a.asks)}`);
     }
     // the clock only times the solver: the same case with a clock that jumps 7 ms on every read records the same
     if (!only || only.includes("win-10x10")) {
